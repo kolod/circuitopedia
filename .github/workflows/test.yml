@@ -1,7 +1,7 @@
 name: Test
 
-# Pushes and pull requests that change only spec documents don't run the build; any other changed
-# file in the same push or pull request still triggers it.
+# Pushes that change only spec documents don't run the build. Pull requests always run it, because
+# the required "test" check must report on every PR.
 on:
   push:
     branches: [main]
@@ -9,8 +9,6 @@ on:
       - "specs/**"
   pull_request:
     branches: [main]
-    paths-ignore:
-      - "specs/**"
 
 permissions:
   contents: read
